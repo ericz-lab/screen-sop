@@ -2,22 +2,43 @@
 # (docs/app-packages.md, spec 2). Change it here, then `space app build screen-sop`.
 spec: 2
 name: screen-sop
-version: 0.1.0
+version: 0.1.1
 title: Screen SOP
 description: Record your screen or drop a local video to extract keyframe screenshots, transcribe narration, and generate illustrated step-by-step tutorials.
 icon: icon.svg
+repo: https://github.com/ericz-lab/screen-sop.git
+i18n:
+  zh:
+    title: 录屏转图文
+    description: 录制屏幕或拖入本地视频，自动提取关键帧截图、转录旁白并生成带标注的图文步骤教程与 SOP 手册。
+    widgets:
+      recent:
+        title: 录屏转图文 · 最近教程
 requires:
   spaceApi: 1
   bun: 1.3.0
 offline:
-  features: [Everything]
-  online: []
+  features:
+    - Screen recording with step markers
+    - Local ffmpeg keyframe extraction and screenshot annotation
+    - SOP editing and standalone HTML or Markdown export
+  online:
+    - AI multimodal step synthesis and step rewriting
+    - Audio transcription via configured speech provider
+backup: false
+widgets:
+  - name: recent
+    title: Screen SOP · Recent
+    kind: items
+    source: /api/widget
+    link: /
+    size: 2x1
+    refresh: 60s
 # The app's own process: ai-space gives it PORT and starts it when someone opens it.
 launch:
   kind: process
   runtime: bun
   entry: server.ts
   mode: on-demand
-  idleTimeoutMs: 300000
+  idleTimeoutMs: 1800000
   health: /healthz
-# Add sections from docs/app-spec.md as the app needs them: agents, widgets, tasks, storage, ...

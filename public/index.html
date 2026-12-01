@@ -26,10 +26,25 @@
     <script>(function(){var s=document.createElement("script");s.src="/_space/feedback.js";s.defer=true;document.head.appendChild(s)})()</script>
   </head>
   <body>
-    <!-- Full-bleed: the bar and main fill the window; nothing frames the app. -->
+    <!-- Full-bleed: the bar and workspace fill the window; nothing frames the app. -->
     <header class="bar">
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
       <img class="logo" src="../icon.svg" alt="" />
-      <h1 data-i18n="title"></h1>
+      <h1 data-i18n="title">Screen SOP</h1>
+      <div class="bar-actions">
+        <button type="button" class="btn btn-primary" id="newCaptureBtn" data-i18n="newTutorial"></button>
+        <div class="dropdown" id="exportDropdown">
+          <button type="button" class="btn btn-subtle" id="exportMenuBtn" data-i18n="export"></button>
+          <div class="dropdown-menu" id="exportMenu" hidden>
+            <button type="button" data-export="preview-html" data-i18n="exportPreviewHtml"></button>
+            <button type="button" data-export="download-html" data-i18n="exportDownloadHtml"></button>
+            <button type="button" data-export="copy-md" data-i18n="exportCopyMd"></button>
+            <button type="button" data-export="download-md" data-i18n="exportDownloadMd"></button>
+          </div>
+        </div>
+      </div>
       <div class="prefs">
         <div class="seg" role="group" id="langs">
           <button type="button" data-lang="zh" lang="zh-CN">中</button>
@@ -38,9 +53,75 @@
         <button type="button" class="theme" id="theme"></button>
       </div>
     </header>
-    <main>
-      <p id="message" data-i18n="loading"></p>
-    </main>
+
+    <div class="workspace" id="workspace">
+      <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <input type="search" id="searchInput" class="search-input" />
+        </div>
+        <div class="project-list" id="projectList"></div>
+        <div class="sidebar-foot" id="capBadge"></div>
+      </aside>
+
+      <main class="editor-pane" id="editorPane">
+        <div class="empty-state" id="emptyState" hidden>
+          <h2 data-i18n="emptyTitle"></h2>
+          <p data-i18n="emptyDesc"></p>
+          <button type="button" class="btn btn-primary" id="emptyCaptureBtn" data-i18n="newTutorial"></button>
+        </div>
+        <div class="sop-shell" id="sopShell"></div>
+      </main>
+    </div>
+
+    <!-- Capture Studio Modal -->
+    <div class="modal-overlay" id="captureModal" hidden>
+      <div class="modal modal-capture" role="dialog" aria-modal="true" aria-labelledby="captureModalTitle">
+        <div class="modal-head">
+          <h2 id="captureModalTitle" data-i18n="captureStudioTitle"></h2>
+          <button type="button" class="icon-btn" id="closeCaptureBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+          </button>
+        </div>
+        <div class="capture-tabs" role="tablist" id="captureTabs">
+          <button type="button" role="tab" data-tab="record" aria-selected="true" data-i18n="tabRecord"></button>
+          <button type="button" role="tab" data-tab="video" aria-selected="false" data-i18n="tabVideo"></button>
+          <button type="button" role="tab" data-tab="screenshots" aria-selected="false" data-i18n="tabScreenshots"></button>
+        </div>
+        <div class="modal-body" id="captureBody"></div>
+      </div>
+    </div>
+
+    <!-- Screenshot Annotator Modal -->
+    <div class="modal-overlay" id="annotatorModal" hidden>
+      <div class="modal modal-annotator" role="dialog" aria-modal="true" aria-labelledby="annotatorTitle">
+        <div class="modal-head">
+          <h2 id="annotatorTitle" data-i18n="annotatorTitle"></h2>
+          <button type="button" class="icon-btn" id="closeAnnotatorBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+          </button>
+        </div>
+        <div class="annotator-toolbar" id="annotatorToolbar"></div>
+        <div class="annotator-stage-wrap" id="annotatorStageWrap"></div>
+        <div class="modal-foot" id="annotatorFoot"></div>
+      </div>
+    </div>
+
+    <!-- Frame Picker Modal -->
+    <div class="modal-overlay" id="framePickerModal" hidden>
+      <div class="modal modal-picker" role="dialog" aria-modal="true" aria-labelledby="framePickerTitle">
+        <div class="modal-head">
+          <h2 id="framePickerTitle" data-i18n="pickFrameTitle"></h2>
+          <button type="button" class="icon-btn" id="closeFramePickerBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="framePickerBody"></div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
     <script type="module" src="./app.ts"></script>
   </body>
 </html>
