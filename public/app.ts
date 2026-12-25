@@ -87,6 +87,7 @@ const MESSAGES = {
     theme_light: "Theme: light",
     theme_dark: "Theme: dark",
     themeNext: "click to change",
+    menu: "Tutorials",
     searchPlaceholder: "Search SOP guides…",
     emptyTitle: "Turn screen recordings into illustrated SOPs",
     emptyDesc: "Record your screen with live step markers, drop a local video, or upload screenshots to build offline-ready step-by-step guides.",
@@ -211,6 +212,7 @@ const MESSAGES = {
     theme_light: "主题:浅色",
     theme_dark: "主题:深色",
     themeNext: "点击切换",
+    menu: "教程列表",
     searchPlaceholder: "搜索图文教程…",
     emptyTitle: "把录屏与视频一键转成图文 SOP 手册",
     emptyDesc: "支持浏览器直接录屏并随时标记关键步骤、拖入本地视频文件，或上传多张截图，快速生成可离线分发的图文教程。",
@@ -485,6 +487,7 @@ function paintStaticI18n() {
   }
   const searchInput = document.getElementById("searchInput") as HTMLInputElement;
   searchInput.placeholder = t("searchPlaceholder");
+  document.getElementById("mobileMenuBtn")!.setAttribute("aria-label", t("menu"));
 
   const langsEl = document.getElementById("langs")!;
   langsEl.setAttribute("aria-label", t("language"));
@@ -2099,6 +2102,13 @@ document.getElementById("theme")!.addEventListener("click", () => {
   if (theme === "system") delete root.dataset.theme;
   else root.dataset.theme = theme;
   savePref("screen-sop.theme", theme);
+  paintStaticI18n();
+});
+// In the system bar the panel's language and theme hold, and change while the page is open; not saved.
+addEventListener("space-bar", (e) => {
+  const panel = (e as CustomEvent<{ lang: Lang; theme: Theme }>).detail;
+  theme = panel.theme;
+  lang = panel.lang;
   paintStaticI18n();
 });
 

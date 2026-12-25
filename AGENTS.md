@@ -41,5 +41,11 @@ Keep what the template already enforces:
 - **Full-bleed.** The page fills the window edge to edge on desktop and mobile with 1px border dividers and no outer frame around the app.
 - **Chinese and English.** Every visible string goes through `MESSAGES` / `t()` in `public/app.ts` and `data-i18n` in `public/index.html`; keep the `中 / EN` toggle and `space.yaml` `i18n.zh`.
 - **Theme.** Keep the `system → light → dark` cycle button, `<head>` pre-paint script, and dark CSS tokens written twice (`@media (prefers-color-scheme: dark)` and `:root[data-theme="dark"]`).
+- **System bar.** Inside ai-space the page's header folds away and the panel's one bar stands over it.
+  Every control in the header the person needs carries `data-space-item` (`="main"` for the main
+  action, `="back"` for the way out of what is open), or it cannot be reached there; the logo, the name,
+  中 / EN and the theme button do not. Keep the `bar.js` line in `<head>` and the `space-bar` listener in
+  `app.ts` (docs/app-spec.md#the-system-bar in ai-space). What sits under the header reads its
+  height from `--bar` in `style.css`, which is 0 there.
 - **Portable paths.** Use `import.meta.dir`, never `new URL(..., import.meta.url).pathname`.
 - **No fixed hosts.** Use relative URLs in the page and `SPACE_API_URL` on the server.

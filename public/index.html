@@ -19,6 +19,8 @@
         d.lang = /^zh/i.test(l) ? "zh-CN" : "en";
       })();
     </script>
+    <!-- Inside Space the system bar stands over the page (docs/app-spec.md#the-system-bar in ai-space). -->
+    <script>if (self !== top && /^space-bar /.test(name)) document.write('<script src="/_space/bar.js"><\/script>');</script>
     <link rel="stylesheet" href="./style.css" />
     <!-- Time in use for the panel (docs/usage.md). Added at run time: the bundler cannot resolve /_space/. -->
     <script>(function(){var s=document.createElement("script");s.src="/_space/usage.js";s.defer=true;document.head.appendChild(s)})()</script>
@@ -27,16 +29,16 @@
   </head>
   <body>
     <!-- Full-bleed: the bar and workspace fill the window; nothing frames the app. -->
-    <header class="bar">
-      <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+    <header class="bar" data-space-bar>
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" data-space-item aria-label="Menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       <img class="logo" src="../icon.svg" alt="" />
       <h1 data-i18n="title">Screen SOP</h1>
       <div class="bar-actions">
-        <button type="button" class="btn btn-primary" id="newCaptureBtn" data-i18n="newTutorial"></button>
+        <button type="button" class="btn btn-primary" id="newCaptureBtn" data-space-item="main" data-i18n="newTutorial"></button>
         <div class="dropdown" id="exportDropdown">
-          <button type="button" class="btn btn-subtle" id="exportMenuBtn" data-i18n="export"></button>
+          <button type="button" class="btn btn-subtle" id="exportMenuBtn" data-space-item data-i18n="export"></button>
           <div class="dropdown-menu" id="exportMenu" hidden>
             <button type="button" data-export="preview-html" data-i18n="exportPreviewHtml"></button>
             <button type="button" data-export="download-html" data-i18n="exportDownloadHtml"></button>

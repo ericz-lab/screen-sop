@@ -121,6 +121,9 @@ button { cursor: pointer; }
 a { color: var(--accent); }
 [hidden] { display: none !important; }
 
+/* The bar's height, for what counts on it; none inside Space, whose own bar stands over the page. */
+:root { --bar: 54px; }
+:root[data-bar="space"] { --bar: 0px; }
 /* Full-bleed Top Bar — Broadcast Control Strip */
 .bar {
   display: flex;
@@ -145,6 +148,8 @@ a { color: var(--accent); }
 }
 .bar-actions { display: flex; align-items: center; gap: 0.45rem; flex: none; }
 .mobile-menu-btn { display: none; }
+/* The list is always there on a wide window: no button for it in the system bar. */
+@media (min-width: 901px) { :root[data-bar="space"] .mobile-menu-btn { display: none; } }
 
 /* Buttons */
 .btn {
@@ -230,6 +235,8 @@ a { color: var(--accent); }
   gap: 2px;
   z-index: 40;
 }
+/* In the system bar the folded bar would clip it: under the bar, at the right. */
+:root[data-bar="space"] .dropdown-menu { position: fixed; top: 8px; right: 8px; visibility: visible; }
 .dropdown-menu button {
   text-align: left;
   border: 0;
@@ -1190,7 +1197,7 @@ a { color: var(--accent); }
   .workspace { grid-template-columns: 1fr; }
   .sidebar {
     position: fixed;
-    top: 54px;
+    top: var(--bar);
     bottom: 0;
     left: 0;
     width: min(300px, 85vw);
@@ -1202,7 +1209,7 @@ a { color: var(--accent); }
   .sidebar.open { transform: translateX(0); }
   .sidebar-backdrop {
     position: fixed;
-    inset: 54px 0 0 0;
+    inset: var(--bar) 0 0 0;
     background: rgba(6, 10, 15, 0.5);
     z-index: 40;
   }
