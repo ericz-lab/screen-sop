@@ -2,7 +2,7 @@
 # (docs/app-packages.md, spec 2). Change it here, then `space app build screen-sop`.
 spec: 2
 name: screen-sop
-version: 0.1.1
+version: 0.1.2
 title: Screen SOP
 description: Record your screen or drop a local video to extract keyframe screenshots, transcribe narration, and generate illustrated step-by-step tutorials.
 icon: icon.svg
